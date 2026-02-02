@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bus Ticket Booking</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-image: url("https://images.unsplash.com/photo-1544620347-c4fd4a3d5957");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 380px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        /* ===== POPUP STYLE ===== */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .popup-content {
+            background: #fff;
+            padding: 20px;
+            width: 320px;
+            border-radius: 8px;
+            text-align: center;
+            animation: zoom 0.3s ease;
+        }
+
+        @keyframes zoom {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close {
+            float: right;
+            font-size: 22px;
+            cursor: pointer;
+            color: red;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 100%;
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>BUS TICKET BOOKING</h2>
+
+    <label>From</label>
+    <select id="from">
+        <option>Chennai</option>
+        <option>Bangalore</option>
+        <option>Coimbatore</option>
+    </select>
+
+    <label>To</label>
+    <select id="to">
+        <option>Madurai</option>
+        <option>Salem</option>
+        <option>Trichy</option>
+    </select>
+
+    <label>Date</label>
+    <input type="date" id="date">
+
+    <label>No. of Seats</label>
+    <input type="number" id="seats" min="1" value="1">
+
+    <button onclick="bookTicket()">Book Ticket</button>
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+    <div class="popup-content">
+        <span class="close" onclick="closePopup()">&times;</span>
+        <div id="popupResult"></div>
+    </div>
+</div>
+
+<script>
+    function bookTicket() {
+        let from = document.getElementById("from").value;
+        let to = document.getElementById("to").value;
+        let date = document.getElementById("date").value;
+        let seats = document.getElementById("seats").value;
+
+        if (date === "") {
+            alert("Please select a date");
+            return;
+        }
+
+        let pricePerSeat = 500;
+        let total = seats * pricePerSeat;
+
+        document.getElementById("popupResult").innerHTML = `
+            <h3>✅ Ticket Booked</h3>
+            <p><b>From:</b> ${from}</p>
+            <p><b>To:</b> ${to}</p>
+            <p><b>Date:</b> ${date}</p>
+            <p><b>Seats:</b> ${seats}</p>
+            <p><b>Total:</b> ₹${total}</p>
+        `;
+
+        document.getElementById("popup").style.display = "flex";
+    }
+
+    function closePopup() {
+        document.getElementById("popup").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
